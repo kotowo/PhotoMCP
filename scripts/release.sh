@@ -59,7 +59,7 @@ if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
     die "未コミットの変更があります。コミットするか --force を付けてください"
   fi
 fi
-[[ "$BRANCH" == "master" ]] || echo "警告: master 以外のブランチです（${BRANCH}）"
+[[ "$BRANCH" == "main" ]] || echo "警告: main 以外のブランチです（${BRANCH}）"
 [[ -e "$OUT" ]] && die "出力先が既にあります: ${OUT}（build番号を上げるか、中身を確認して手で退避してください）"
 security find-identity -v -p codesigning | grep -qF "$IDENTITY" || die "署名証明書が見つかりません: $IDENTITY"
 echo "version=$VERSION build=$BUILD branch=$BRANCH commit=$COMMIT notarize=$NOTARIZE"
